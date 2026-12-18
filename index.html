@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aizza | Activity 8</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Aizza Monitoring System</h1>
+        <p>Activity 8 · Environmental Monitoring Dashboard</p>
+      </div>
+      <a class="wifi-link" href="wifi.html">WiFi Settings</a>
+    </header>
+    <main class="container">
+      <section class="status-row">
+        <div class="status-card">
+          <span>Firebase Connection</span
+          ><strong id="connectionStatus">Connecting...</strong>
+        </div>
+        <div class="status-card">
+          <span>Last Sensor Update</span
+          ><strong id="lastUpdate">Waiting for data...</strong>
+        </div>
+        <div class="status-card">
+          <span>PIR Motion</span><strong id="motionStatus">Unknown</strong>
+        </div>
+      </section>
+      <section class="sensor-grid">
+        <article class="sensor-card temperature-card">
+          <div class="sensor-icon">🌡️</div>
+          <p>Temperature</p>
+          <h2><span id="temperature">--</span><small> °C</small></h2>
+          <span id="temperatureCondition" class="condition"
+            >Waiting for reading</span
+          >
+        </article>
+        <article class="sensor-card humidity-card">
+          <div class="sensor-icon">💧</div>
+          <p>Humidity</p>
+          <h2><span id="humidity">--</span><small> %</small></h2>
+          <span id="humidityCondition" class="condition"
+            >Waiting for reading</span
+          >
+        </article>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Sensor Graph</h2>
+            <p>Temperature and humidity readings</p>
+          </div>
+          <input type="date" id="graphDate" />
+        </div>
+        <div class="chart-container"><canvas id="sensorChart"></canvas></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>DHT11 Sensor History</h2>
+            <p>Recorded temperature and humidity readings</p>
+          </div>
+          <input type="date" id="historyDate" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Temperature</th>
+                <th>Humidity</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable">
+              <tr>
+                <td colspan="4">Waiting for sensor records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="settings-grid">
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Alert Threshold Settings</h2>
+              <p>Set the minimum and maximum sensor limits</p>
+            </div>
+          </div>
+          <div class="settings-group">
+            <h3>🌡️ Temperature Thresholds</h3>
+            <div class="field-grid">
+              <label
+                >Low Temperature (°C)<input
+                  type="number"
+                  id="temperatureLow"
+                  step="0.1"
+                  value="18"
+              /></label>
+              <label
+                >High Temperature (°C)<input
+                  type="number"
+                  id="temperatureHigh"
+                  step="0.1"
+                  value="35"
+              /></label>
+            </div>
+          </div>
+          <div class="settings-group">
+            <h3>💧 Humidity Thresholds</h3>
+            <div class="field-grid">
+              <label
+                >Low Humidity (%)<input
+                  type="number"
+                  id="humidityLow"
+                  step="0.1"
+                  value="30"
+              /></label>
+              <label
+                >High Humidity (%)<input
+                  type="number"
+                  id="humidityHigh"
+                  step="0.1"
+                  value="80"
+              /></label>
+            </div>
+          </div>
+          <button id="saveThresholds" class="primary-button">
+            Save Thresholds
+          </button>
+          <p id="thresholdMessage" class="message"></p>
+        </section>
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Email Notification Settings</h2>
+              <p>Configure the recipient and alert options</p>
+            </div>
+          </div>
+          <label class="full-field"
+            >Recipient Email Address<input
+              type="email"
+              id="recipientEmail"
+              placeholder="example@gmail.com"
+          /></label>
+          <label class="toggle-row"
+            ><span
+              ><strong>Email Notifications</strong
+              ><small>Enable temperature and humidity alerts</small></span
+            ><input type="checkbox" id="emailEnabled"
+          /></label>
+          <label class="toggle-row"
+            ><span
+              ><strong>Motion Email Notification</strong
+              ><small>Send an email when motion is detected</small></span
+            ><input type="checkbox" id="motionEmailEnabled"
+          /></label>
+          <button id="saveEmailSettings" class="primary-button">
+            Save Email Settings
+          </button>
+          <p id="emailMessage" class="message"></p>
+        </section>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Manual LED Controls</h2>
+            <p>
+              LEDs are also controlled automatically by PIR motion detection.
+            </p>
+          </div>
+        </div>
+        <div class="led-grid">
+          <div class="led-card">
+            <div class="led-heading">
+              <h3>LED 1</h3>
+              <span id="led1Status" class="led-status">Unknown</span>
+            </div>
+            <p>GPIO 25</p>
+            <button id="led1Button" class="led-button">Turn ON</button
+            ><small>Manual control</small>
+          </div>
+          <div class="led-card">
+            <div class="led-heading">
+              <h3>LED 2</h3>
+              <span id="led2Status" class="led-status">Unknown</span>
+            </div>
+            <p>GPIO 26</p>
+            <button id="led2Button" class="led-button">Turn ON</button
+            ><small>Manual control</small>
+          </div>
+        </div>
+        <p id="ledMessage" class="message"></p>
+      </section>
+      <footer><p>Aizza Monitoring System · Activity 8</p></footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
