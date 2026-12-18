@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aizza | WiFi Setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif;background:linear-gradient(135deg,#f9dce9,#eee7ff);color:#49384a}
+.container{width:100%;max-width:420px;padding:30px;background:#fff;border-radius:20px;box-shadow:0 10px 35px rgba(90,55,85,.12)}
+h1{text-align:center;color:#b84378;margin-top:0}.subtitle{text-align:center;color:#8c8290;font-size:13px;margin-bottom:25px}
+label{display:block;font-size:13px;font-weight:bold;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #eadce6;border-radius:10px;font-size:14px;outline:none}input:focus{border-color:#d65b91}
+button{width:100%;padding:13px;margin-top:22px;border:0;border-radius:10px;background:linear-gradient(120deg,#d65b91,#b77ac4);color:#fff;font-size:14px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+.note{margin-top:20px;padding:12px;border-radius:10px;background:#fff2f7;color:#895875;font-size:12px;line-height:1.7}.back{display:block;text-align:center;margin-top:20px;color:#b84378;text-decoration:none;font-size:13px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>WiFi Setup</h1>
+<p class="subtitle">Aizza Monitoring System<br>Configure your ESP32 WiFi connection</p>
+<form action="/save" method="POST" id="wifiForm">
+<label for="ssid">WiFi Network Name (SSID)</label>
+<input type="text" id="ssid" name="ssid" placeholder="Enter 2.4 GHz WiFi name" required maxlength="32" autocomplete="off">
+<label for="password">WiFi Password</label>
+<input type="password" id="password" name="password" placeholder="Enter WiFi password" maxlength="63" autocomplete="new-password">
+<button type="submit" id="saveButton">Save WiFi Settings</button>
+</form>
+<div class="note"><strong>Instructions:</strong><br>
+1. Connect your phone/computer to <b>Aizza_Setup</b>.<br>
+2. Keep connected even if it says "No Internet".<br>
+3. Open <b>http://192.168.4.1</b>.<br>
+4. Enter your 2.4 GHz WiFi name and password.<br>
+5. Tap Save and wait for the ESP32 to restart.<br>
+6. Check the new IP address in Arduino Serial Monitor.</div>
+<a href="/" class="back">Back to Dashboard</a>
+</div>
+<script>
+document.getElementById("wifiForm").addEventListener("submit",function(){
+ const b=document.getElementById("saveButton");b.disabled=true;b.textContent="Saving WiFi Settings...";
+});
+</script>
+</body>
+</html>
